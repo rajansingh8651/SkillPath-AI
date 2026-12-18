@@ -1,71 +1,81 @@
-
-# SkillPath AI
-# Student Skill Gap Analysis and Career Guidance System
-
-
-# 1. Welcome Message
-
-print("================================")
-print("          SkillPath AI")
-print("================================")
-
-print("Welcome to SkillPath AI!")
-print("Your journey towards your career starts here.")
+import csv
+from pathlib import Path
 
 
-# 2. Career Selection
+# ==========================================
+# 1. LOAD AND VALIDATE CAREER SKILLS
+# ==========================================
 
-print("\nSelect Your Career:")
-print("1. Python Developer")
-print("2. Data Analyst")
-print("3. Web Developer")
+def load_career_skills():
 
-while True:
-    choice = input("Enter your choice (1-3): ")
+    career_skills = {}
 
-    if choice in ["1", "2", "3"]:
-        break
-    else:
-        print("Invalid choice! Please select 1, 2 or 3.")
+    file_path = Path(__file__).resolve().parent.parent / "data" / "career_skills.csv"
+
+    try:
+        with open(file_path, "r", newline="", encoding="utf-8") as file:
+
+            reader = csv.DictReader(file)
+
+            required_columns = ["Career", "Skill", "Required_Level"]
+
+            if not reader.fieldnames or not all(
+                column in reader.fieldnames for column in required_columns
+            ):
+                raise ValueError("Missing or incorrect CSV columns.")
+
+            for row in reader:
+
+                career = row["Career"].strip()
+                skill = row["Skill"].strip()
+
+                if not career or not skill:
+                    raise ValueError("Career or Skill name is empty.")
+
+                level = int(row["Required_Level"])
+
+                if level not in [1, 2, 3]:
+                    raise ValueError("Skill level must be 1, 2 or 3.")
+
+                if career not in career_skills:
+                    career_skills[career] = {}
+
+                if skill in career_skills[career]:
+                    raise ValueError("Duplicate skill found in CSV.")
+
+                career_skills[career][skill] = level
+
+        if not career_skills:
+            raise ValueError("CSV dataset is empty.")
+
+    except FileNotFoundError:
+        print("Error: Career skills dataset not found!")
+        return {}
+
+    except (ValueError, KeyError, csv.Error) as error:
+        print("Error: Invalid career skills dataset!")
+        print("Details:", error)
+        return {}
+
+    except OSError:
+        print("Error: Unable to read career skills dataset!")
+        return {}
+
+    return career_skills
 
 
-# 3. Identify Selected Career
+# Load dataset
 
-if choice == "1":
-    career = "Python Developer"
-elif choice == "2":
-    career = "Data Analyst"
-else:
-    career = "Web Developer"
+career_skills = load_career_skills()
 
-print("\nSelected Career:", career)
+if not career_skills:
+    print("Unable to start SkillPath AI.")
+    raise SystemExit
 
 
-# 4. Required Skills
-
-career_skills = {
-    "Python Developer": {
-        "Python": 3,
-        "SQL": 2,
-        "Git": 2,
-        "DSA": 2
-    },
-    "Data Analyst": {
-        "Python": 2,
-        "SQL": 3,
-        "Excel": 3,
-        "Statistics": 2
-    },
-    "Web Developer": {
-        "HTML": 3,
-        "CSS": 3,
-        "JavaScript": 3,
-        "Git": 2
-    }
-}
-
-
-# 5. Learning Suggestions
+# ==========================================
+# 2. LEARNING SUGGESTIONS
+# ==========================================
 
 learning_suggestions = {
     "Python": "Learn functions, OOP and build Python projects.",
@@ -80,31 +90,77 @@ learning_suggestions = {
 }
 
 
-# 6. Skill Gap Calculation Function
+# ==========================================
+# 3. SKILL GAP FUNCTION
+# ==========================================
 
 def calculate_gap(required, current):
 
     if current < required:
         return "Needs Improvement"
-    else:
-        return "Requirement Met"
+
+    return "Requirement Met"
 
 
-# 7. Skill Priority Function
+# ==========================================
+# 4. SKILL PRIORITY FUNCTION
+# ==========================================
 
 def calculate_priority(required, current):
 
     gap = required - current
 
-    if gap == 2:
+    if gap >= 2:
         return "High"
+
     elif gap == 1:
         return "Medium"
-    else:
-        return "Low"
+
+    return "Low"
 
 
-# 8. Display Required Skills
+# ==========================================
+# 5. WELCOME MESSAGE
+# ==========================================
+
+print("================================")
+print("          SkillPath AI")
+print("================================")
+
+print("Welcome to SkillPath AI!")
+print("Your journey towards your career starts here.")
+
+
+# ==========================================
+# 6. CAREER SELECTION
+# ==========================================
+
+careers = list(career_skills.keys())
+
+print("\nSelect Your Career:")
+
+for index, career_name in enumerate(careers, start=1):
+    print(f"{index}. {career_name}")
+
+
+while True:
+
+    choice = input(f"Enter your choice (1-{len(careers)}): ")
+
+    if choice.isdigit() and 1 <= int(choice) <= len(careers):
+        break
+
+    print("Invalid choice! Please select a valid option.")
+
+
+career = careers[int(choice) - 1]
+
+print("\nSelected Career:", career)
+
+
+# ==========================================
+# 7. DISPLAY REQUIRED SKILLS
+# ==========================================
 
 print("\nRequired Skills for", career)
 
@@ -112,15 +168,19 @@ for skill, level in career_skills[career].items():
 
     if level == 1:
         level_name = "Beginner"
+
     elif level == 2:
         level_name = "Intermediate"
+
     else:
         level_name = "Advanced"
 
     print(skill, ":", level_name)
 
 
-# 9. Collect Student Skills
+# ==========================================
+# 8. COLLECT STUDENT SKILLS
+# ==========================================
 
 student_skills = {}
 
@@ -129,16 +189,18 @@ print("1. Beginner")
 print("2. Intermediate")
 print("3. Advanced")
 
+
 for skill in career_skills[career]:
 
     while True:
+
         try:
             level = int(input(f"Enter your {skill} level (1-3): "))
 
             if level in [1, 2, 3]:
                 break
-            else:
-                print("Please enter 1, 2 or 3.")
+
+            print("Please enter 1, 2 or 3.")
 
         except ValueError:
             print("Invalid input! Please enter a number.")
@@ -146,7 +208,9 @@ for skill in career_skills[career]:
     student_skills[skill] = level
 
 
-# 10. Skill Gap Analysis
+# ==========================================
+# 9. SKILL GAP ANALYSIS
+# ==========================================
 
 print("\n----- SKILL GAP ANALYSIS -----")
 
@@ -165,19 +229,24 @@ for skill in career_skills[career]:
         requirements_met += 1
 
 
-# 11. Skill Match Percentage
+# ==========================================
+# 10. SKILL MATCH PERCENTAGE
+# ==========================================
 
 total_skills = len(career_skills[career])
 
 percentage = (requirements_met / total_skills) * 100
 
 print("\n----- SKILL MATCH SCORE -----")
+
 print("Requirements Met:", requirements_met)
 print("Total Skills:", total_skills)
 print("Skill Match:", round(percentage, 2), "%")
 
 
-# 12. Skill Priority Analysis
+# ==========================================
+# 11. SKILL PRIORITY ANALYSIS
+# ==========================================
 
 skill_priorities = {}
 
@@ -196,7 +265,9 @@ for skill in career_skills[career]:
         print(skill, "->", priority, "Priority")
 
 
-# 13. Priority-wise Learning Suggestions
+# ==========================================
+# 12. PRIORITY-WISE LEARNING SUGGESTIONS
+# ==========================================
 
 print("\n----- PRIORITY-WISE LEARNING SUGGESTIONS -----")
 
@@ -211,9 +282,25 @@ for priority in ["High", "Medium"]:
         if level == priority:
 
             print("\nImprove:", skill)
-            print("Suggestion:", learning_suggestions[skill])
+
+            suggestion = learning_suggestions.get(
+                skill,
+                "Explore learning resources and practice this skill."
+            )
+
+            print("Suggestion:", suggestion)
 
             found = True
 
     if not found:
         print("No skills in this category.")
+
+
+# ==========================================
+# 13. FINAL MESSAGE
+# ==========================================
+
+print("\n================================")
+print("Thank you for using SkillPath AI!")
+print("Keep learning and improving!")
+print("================================")

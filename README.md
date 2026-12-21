@@ -2,21 +2,22 @@
 
 ### An Explainable Machine Learning-Based Student Skill Gap Analysis and Career Guidance System
 
-SkillPath AI is a Python-based student career guidance project designed to help students identify skill gaps and understand the skills required for their selected career.
+SkillPath AI is a Python-based student skill gap analysis and career guidance project. It helps students understand the skills required for selected career paths, identify areas for improvement, and explore learning suggestions.
 
-The system assesses students' current skill levels, compares them with predefined career requirements, calculates a skill match percentage, and provides personalized learning suggestions.
+The system compares students' self-assessed skill levels with predefined career requirements, calculates a skill match percentage, and provides improvement priorities.
 
-It also analyzes student dataset information to understand career preferences, technical skills, common challenges, and career support requirements.
+It also analyzes an existing student dataset to explore career aspirations, technical skills, common challenges, and career support requirements. Exploratory machine learning techniques are used to study student skill patterns.
 
 ## Project Objectives
 
-- Help students explore career-related skills.
+- Explore career-related skills.
 - Assess students' current skill levels.
 - Identify skill gaps and improvement priorities.
-- Calculate a skill match percentage.
+- Calculate skill match percentages.
 - Provide personalized learning suggestions.
 - Analyze student career preferences and support needs.
-- Track student progress across assessments.
+- Track progress across assessments.
+- Explore student skill combinations using clustering.
 
 ## Current Features
 
@@ -35,6 +36,10 @@ It also analyzes student dataset information to understand career preferences, t
 13. Student Support Insights
 14. Dataset Cleaning and Analysis
 15. Data Visualization
+16. Career Skill Pattern Analysis
+17. Student Skill Clustering using K-Means
+18. Student Skill Group Explorer
+19. Machine Learning Model Comparison Experiments
 
 ## Career Options
 
@@ -48,6 +53,7 @@ It also analyzes student dataset information to understand career preferences, t
 The project uses a student dataset containing 500 records.
 
 It includes:
+
 - Career aspirations
 - Technical skills
 - Programming languages
@@ -55,14 +61,35 @@ It includes:
 - Career support requirements
 - Preferred learning methods
 
-Personal identifiers are removed from the cleaned dataset.
+Direct identifier columns, such as student names and email addresses, were removed during preprocessing.
 
-**Note:** Dataset information is self-reported and does not represent verified skill proficiency or actual placement outcomes.
+**Important:** Dataset information is self-reported. It does not represent verified skill proficiency, actual placement outcomes, or confirmed industry skill requirements.
+
+## Machine Learning and Data Analysis
+
+The project includes exploratory machine learning experiments:
+
+- K-Means clustering to explore student skill combinations.
+- Silhouette score comparison to select the number of clusters.
+- Logistic Regression for an exploratory career aspiration classification experiment.
+- Dummy Classifier as a baseline model.
+- Five-fold cross-validation for model comparison.
+- PCA-based visualization of student skill clusters.
+
+**Experimental limitations:**
+
+The career aspiration classification experiments did not outperform the baseline model. The K-Means clustering results also showed weak separation between groups.
+
+Therefore, these experiments are exploratory and the system should not be considered a validated career prediction tool.
+
+The main career guidance functionality uses explainable, predefined skill requirements and rule-based skill gap analysis.
 
 ## Technologies Used
 
 - Python
 - Pandas
+- NumPy
+- Scikit-learn
 - Matplotlib
 - OpenPyXL
 - Git
@@ -76,73 +103,132 @@ SkillPath_AI/
 │
 ├── data/
 │   ├── career_skills.csv
-│   ├── cleaned_student_dataset.csv
-│   └── student_progress.csv
+│   ├── career_skill_patterns.csv
+│   └── (local student datasets and progress files)
 │
 ├── docs/
-│   └── project_overview.md
+│   ├── project_overview.md
+│   ├── final_project_report.md
+│   ├── ml_experiment_results.md
+│   ├── clustering_results.md
+│   └── screenshots/
 │
 ├── src/
 │   ├── main.py
+│   ├── analyze_dataset.py
+│   ├── clean_dataset.py
 │   ├── student_guidance.py
 │   ├── career_insights.py
 │   ├── student_needs_analysis.py
-│   ├── analyze_dataset.py
-│   ├── clean_dataset.py
-│   └── visualize_dataset.py
+│   ├── student_skill_clustering.py
+│   ├── compare_models.py
+│   └── explore_skill_groups.py
 │
 ├── visualizations/
+│   ├── career_distribution.png
+│   ├── technical_skills.png
+│   ├── career_skill_patterns.png
+│   └── student_skill_clusters.png
 │
+├── .gitignore
 └── README.md
 ```
 
+*Note: Some datasets and generated files are intentionally excluded from GitHub to protect student-level information.*
+
 ## How to Run
 
-1. Clone this repository.
-2. Open the project folder in VS Code.
-3. Install the required libraries:
+### 1. Clone the Repository
 
 ```bash
-py -m pip install pandas matplotlib openpyxl
+git clone https://github.com/rajansingh8651/SkillPath-AI.git
+cd SkillPath-AI
 ```
 
-4. Run the project:
+### 2. Create a Virtual Environment
+
+```bash
+py -m venv .venv
+```
+
+### 3. Activate the Virtual Environment (Windows PowerShell)
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, use:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Required Libraries
+
+```bash
+py -m pip install pandas numpy scikit-learn matplotlib openpyxl
+```
+
+### 5. Run the Main Application
 
 ```bash
 py src/main.py
 ```
 
+### 6. Explore Student Skill Groups
+
+```bash
+py src/explore_skill_groups.py
+```
+
+Some dataset analysis and ML scripts require the locally available student dataset files.
+
+## Project Documentation
+
+- [Final Project Report](docs/final_project_report.md)
+- [Project Overview](docs/project_overview.md)
+- [ML Experiment Results](docs/ml_experiment_results.md)
+- [Clustering Results](docs/clustering_results.md)
+- [Application Screenshots](docs/screenshots/)
+
 ## Current Development Status
 
-The current version is a **rule-based Python prototype** with dataset analysis, personalized career guidance, and student progress tracking.
+The current version combines:
 
-Machine Learning functionality is planned for a later development stage and has not yet been implemented.
+- Rule-based skill gap analysis.
+- Personalized career guidance.
+- Student progress tracking.
+- Dataset analysis and visualization.
+- Exploratory machine learning experiments.
+
+The system is an academic prototype. Its career requirements and recommendations are not validated industry standards.
 
 ## Future Enhancements
 
-- Implement a suitable Machine Learning model.
-- Improve dataset-based career recommendations.
-- Generate detailed student progress reports.
-- Add more career paths and skill requirements.
-- Develop a user-friendly interface.
+- Improve career recommendation methods using better datasets.
+- Explore more suitable machine learning approaches.
+- Improve student progress reports.
+- Add additional career paths and skill requirements.
+- Develop a user-friendly graphical interface.
+- Explore more reliable ways to evaluate skill proficiency.
 
 ## Project Purpose
 
 This project is being developed as part of BCA academic coursework to explore Python programming, data analysis, skill gap identification, career guidance, and machine learning.
 
+## Dataset Source and Attribution
 
-### Dataset Source and Attribution
+**Dataset Title:** Student Skill Gap Analysis
 
-Dataset Title: Student Skill Gap Analysis
+**Authors:** Bindu Garg, Shristi Saini, Nehaa Acharya, Yash Madaan, and Kanishka Verma.
 
-Authors: Bindu Garg, Shristi Saini, Nehaa Acharya, Yash Madaan, and Kanishka Verma.
+**Published:** 28 April 2025
 
-Published: 28 April 2025
+**Source:** [Mendeley Data](https://data.mendeley.com/datasets/rv6scbpd7v/1)
 
-Source: [Mendeley Data](https://data.mendeley.com/datasets/rv6scbpd7v/1)
+**DOI:** [10.17632/rv6scbpd7v.1](https://doi.org/10.17632/rv6scbpd7v.1)
 
-DOI: https://doi.org/10.17632/rv6scbpd7v.1
+**License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 
-License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-
-Modification: The original dataset was cleaned for this project. Direct identifier columns such as student names and email addresses were removed.
+**Modification:** The original dataset was cleaned for this project. Direct identifier columns, including student names and email addresses, were removed. The dataset is used for academic analysis and exploratory experiments.

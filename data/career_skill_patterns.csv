@@ -1,0 +1,49 @@
+Career,Skill,Student_Count
+AI Engineer,Python,32
+AI Engineer,Java,31
+AI Engineer,Machine Learning,31
+AI Engineer,Cloud Computing,30
+AI Engineer,Blockchain,27
+AI Engineer,Cybersecurity,26
+AI Engineer,SQL,26
+AI Engineer,Data Analysis,25
+Business Analyst,SQL,37
+Business Analyst,Java,33
+Business Analyst,Python,32
+Business Analyst,Cloud Computing,29
+Business Analyst,Machine Learning,29
+Business Analyst,Blockchain,28
+Business Analyst,Data Analysis,25
+Business Analyst,Cybersecurity,20
+Cloud Architect,Cybersecurity,46
+Cloud Architect,Python,38
+Cloud Architect,SQL,36
+Cloud Architect,Java,35
+Cloud Architect,Blockchain,34
+Cloud Architect,Cloud Computing,32
+Cloud Architect,Machine Learning,31
+Cloud Architect,Data Analysis,24
+Cybersecurity Expert,Cybersecurity,34
+Cybersecurity Expert,SQL,34
+Cybersecurity Expert,Python,31
+Cybersecurity Expert,Data Analysis,30
+Cybersecurity Expert,Java,30
+Cybersecurity Expert,Machine Learning,30
+Cybersecurity Expert,Cloud Computing,27
+Cybersecurity Expert,Blockchain,25
+Data Scientist,Data Analysis,38
+Data Scientist,Cybersecurity,35
+Data Scientist,Blockchain,33
+Data Scientist,SQL,30
+Data Scientist,Python,29
+Data Scientist,Machine Learning,28
+Data Scientist,Cloud Computing,27
+Data Scientist,Java,26
+Software Developer,Python,40
+Software Developer,Cybersecurity,36
+Software Developer,Blockchain,35
+Software Developer,Machine Learning,35
+Software Developer,Java,33
+Software Developer,SQL,33
+Software Developer,Cloud Computing,30
+Software Developer,Data Analysis,30

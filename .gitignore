@@ -16,3 +16,9 @@ src/__pycache__/
 data/student_dataset.xlsx
 data/cleaned_student_dataset.csv
 data/student_progress.csv
+
+data/student_skill_clusters.csv
+data/cluster_summary.csv
+
+# Excel temporary lock files
+data/~$*.xlsx

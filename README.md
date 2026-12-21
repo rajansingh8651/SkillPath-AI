@@ -96,6 +96,7 @@ The main career guidance functionality uses explainable, predefined skill requir
 - GitHub
 - Visual Studio Code
 
+
 ## Project Structure
 
 ```text
@@ -103,8 +104,7 @@ SkillPath_AI/
 │
 ├── data/
 │   ├── career_skills.csv
-│   ├── career_skill_patterns.csv
-│   └── (local student datasets and progress files)
+│   └── career_skill_patterns.csv
 │
 ├── docs/
 │   ├── project_overview.md
@@ -112,17 +112,35 @@ SkillPath_AI/
 │   ├── ml_experiment_results.md
 │   ├── clustering_results.md
 │   └── screenshots/
+│       ├── 01_main_menu.png
+│       ├── 02_assessment_input.png
+│       ├── 03_skill_gap_analysis.png
+│       ├── 04_career_guidance.png
+│       ├── 05_student_support.png
+│       ├── 06_previous_progress.png
+│       ├── 07_skill_group_explorer_cluster1.png
+│       ├── 08_skill_group_explorer_cluster2.png
+│       └── 09_skill_group_explorer_cluster3.png
 │
 ├── src/
 │   ├── main.py
 │   ├── analyze_dataset.py
-│   ├── clean_dataset.py
-│   ├── student_guidance.py
 │   ├── career_insights.py
+│   ├── career_skill_analysis.py
+│   ├── career_skill_patterns.py
+│   ├── check_privacy.py
+│   ├── clean_dataset.py
+│   ├── compare_models.py
+│   ├── explore_skill_groups.py
+│   ├── skill_analysis.py
+│   ├── student_guidance.py
 │   ├── student_needs_analysis.py
 │   ├── student_skill_clustering.py
-│   ├── compare_models.py
-│   └── explore_skill_groups.py
+│   ├── test_csv.py
+│   ├── train_model.py
+│   ├── visualize_career_patterns.py
+│   ├── visualize_clusters.py
+│   └── visualize_dataset.py
 │
 ├── visualizations/
 │   ├── career_distribution.png
@@ -134,7 +152,7 @@ SkillPath_AI/
 └── README.md
 ```
 
-*Note: Some datasets and generated files are intentionally excluded from GitHub to protect student-level information.*
+**Note:** Raw student data, cleaned student-level records, generated progress files, and cluster assignments are kept locally and excluded from GitHub to protect student information.
 
 ## How to Run
 

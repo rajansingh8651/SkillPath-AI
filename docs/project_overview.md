@@ -81,13 +81,19 @@ SkillPath_AI/
 
 ## 6. Current Development Status
 
-The current version is a **rule-based Python prototype**.
+The current version of SkillPath AI is a Python-based prototype that combines rule-based skill gap analysis with dataset-based analysis and exploratory machine learning.
 
-It uses predefined career skill requirements and student self-assessments to identify skill gaps and generate recommendations.
+Implemented features include:
 
-Dataset analysis and visualization features have also been implemented.
+1. Student skill assessment and skill gap identification.
+2. Career-specific skill requirements and improvement suggestions.
+3. Student needs and career insights from dataset analysis.
+4. Data visualization and career skill pattern analysis.
+5. K-Means-based student skill clustering.
+6. Student Skill Group Explorer.
+7. Machine learning model comparison experiments.
 
-Actual Machine Learning functionality is a planned development stage and has not yet been implemented.
+The tested career aspiration prediction models did not outperform the baseline model. Therefore, reliable career prediction is not currently claimed as a project feature.
 
 ## 7. Future Enhancements
 
@@ -96,3 +102,75 @@ Actual Machine Learning functionality is a planned development stage and has not
 3. Develop more detailed student progress reports.
 4. Add additional career paths and skill requirements.
 5. Improve the user interface.
+
+## Student Skill Clustering and Group Explorer
+
+SkillPath AI includes an exploratory machine learning module that groups students according to their self-reported technical skills.
+
+### Clustering Method
+
+- Algorithm: K-Means Clustering
+- Feature encoding: MultiLabelBinarizer
+- Evaluation: Silhouette Score
+- Number of groups selected: 3
+
+The system tested different cluster counts and selected K=3 based on the highest silhouette score.
+
+### Cluster Distribution
+
+| Skill Group | Students | Percentage |
+|---|---:|---:|
+| Cluster 1 | 172 | 34.4% |
+| Cluster 2 | 202 | 40.4% |
+| Cluster 3 | 126 | 25.2% |
+| Total | 500 | 100% |
+
+### Student Skill Group Explorer
+
+The `src/explore_skill_groups.py` module allows users to explore each skill group through a command-line menu.
+
+It displays:
+- Total students in each cluster.
+- Percentage of students in each cluster.
+- Top five reported technical skills in the selected cluster.
+
+### Important Limitation
+
+The clustering analysis is exploratory. The groups are based on self-reported technical skill combinations and do not represent career suitability, job readiness, or guaranteed career recommendations.
+
+The selected three-cluster solution has a relatively low silhouette score, indicating that the groups are not strongly separated.
+
+## Machine Learning Model Comparison
+
+SkillPath AI includes experiments to evaluate whether student career aspirations can be predicted using available dataset features.
+
+### Models and Experiments
+
+Three approaches were compared:
+
+1.Baseline Model - Most Frequent Classifier
+2. Experiment 1 – TF-IDF with Logistic Regression
+3. Experiment 2 – Extended features with TF-IDF and One-Hot Encoding
+
+### 5-Fold Cross-Validation Results
+
+| Model | Average Accuracy |
+|---|---:|
+| Baseline | 18.6% |
+| Experiment 1 | 17.0% |
+| Experiment 2 | 14.6% |
+
+### Conclusion
+
+The experiments showed that the tested machine learning models did not outperform the baseline model.
+
+Therefore, career aspiration prediction is not treated as a reliable feature of SkillPath AI.
+
+The main focus of the project remains explainable skill gap analysis, skill improvement suggestions, career-specific insights, and exploratory student skill clustering.
+
+### Model Limitations
+
+- The dataset contains only 500 student records.
+- Career aspirations may not be accurately predicted from the available features.
+- Self-reported skills may not represent actual proficiency.
+- More diverse and reliable data would be required for better predictive performance.
